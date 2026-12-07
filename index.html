@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROY AI | 41 Agents</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#050b16;color:#eafaff;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:22px;text-align:center;
+ border-bottom:1px solid #00d9ff;
+ background:#081525;
+}
+h1{color:#00eaff;letter-spacing:5px}
+header p{color:#8baec0}
+.container{padding:18px;max-width:1000px;margin:auto}
+.hero{
+ padding:25px;text-align:center;
+ background:linear-gradient(135deg,#102c46,#07101e);
+ border:1px solid #087b9c;border-radius:18px;
+}
+.orb{
+ width:110px;height:110px;border-radius:50%;
+ margin:20px auto;
+ border:3px solid #00eaff;
+ box-shadow:0 0 35px #00bfff;
+ animation:pulse 2s infinite;
+}
+@keyframes pulse{
+ 50%{box-shadow:0 0 65px #00d9ff}
+}
+.stats{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:12px;margin:18px 0;
+}
+.card{
+ background:#0c1b2d;padding:18px;
+ border:1px solid #164c68;border-radius:12px;
+}
+.number{font-size:27px;color:#00eaff}
+button{
+ background:#00cce9;color:#00111b;
+ border:0;padding:13px 18px;
+ border-radius:9px;font-weight:bold;
+ cursor:pointer;
+}
+input{
+ width:100%;padding:14px;margin:10px 0;
+ background:#10243a;border:1px solid #16708d;
+ border-radius:9px;color:white;
+}
+#output{
+ background:#0b1929;padding:15px;
+ border-radius:10px;min-height:65px;
+ white-space:pre-wrap;
+}
+.agents{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:10px;
+}
+.agent{
+ background:#0c1b2d;padding:13px;
+ border:1px solid #164c68;border-radius:9px;
+ font-size:13px;
+}
+@media(min-width:650px){
+ .stats{grid-template-columns:repeat(4,1fr)}
+ .agents{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+<body>
+<header>
+<h1>ROY AI</h1>
+<p>YOUR PERSONAL YOUTUBE AUTOMATION SYSTEM</p>
+</header>
+<main class="container">
+<section class="hero">
+<div class="orb"></div>
+<h2>WELCOME TO ROY AI</h2>
+<p>41 AI AGENTS CONTROL CENTER</p>
+<p id="status">SYSTEM READY</p>
+</section>
+
+<section class="stats">
+<div class="card"><div class="number">41</div>AI Agents</div>
+<div class="card"><div class="number">08</div>Departments</div>
+<div class="card"><div class="number">24/7</div>Dashboard</div>
+<div class="card"><div class="number">FREE</div>Budget</div>
+</section>
+
+<h2>AI COMMAND CENTER</h2>
+<input id="command" placeholder="Enter your YouTube command...">
+<button onclick="runCommand()">EXECUTE COMMAND</button>
+<div id="output">Roy AI is ready. Enter a command.</div>
+
+<h2>41 AI AGENTS</h2>
+<div class="agents" id="agents"></div>
+</main>
+<script>
+const names=[
+"Research Agent","Script Writer","Hook Creator","Title Generator",
+"Description Writer","Keyword Research","SEO Agent","Hashtag Agent",
+"Thumbnail Planner","Thumbnail Text","Image Planner","Voice Agent",
+"Audio Cleaner","Video Planner","Video Editor","Clip Finder",
+"Shorts Creator","Caption Agent","Subtitle Agent","Music Planner",
+"Scene Planner","B-Roll Planner","Quality Checker","Fact Checker",
+"Copyright Checker","Channel Analyst","Trend Researcher",
+"Audience Analyst","Competitor Analyst","Upload Planner",
+"Schedule Planner","Playlist Manager","Comment Assistant",
+"Community Agent","Brand Manager","Sponsor Researcher",
+"Performance Tracker","Growth Planner","Report Generator",
+"Knowledge Manager","Main Orchestrator"
+];
+document.getElementById("agents").innerHTML=
+names.map((n,i)=>`<div class="agent">🤖 Agent ${i+1}<br>${n}</div>`).join("");
+
+function runCommand(){
+let cmd=document.getElementById("command").value.trim();
+let out=document.getElementById("output");
+if(!cmd){out.innerText="Please enter a command.";return;}
+out.innerText="Command received: "+cmd+
+"\nDemo dashboard ready. AI connection will be added in the next stage.";
+}
+</script>
+</body>
+</html>
